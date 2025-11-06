@@ -49,7 +49,7 @@
                             <TextBlock Text="{Binding LastName}"/>
                             <TextBlock Text="{Binding Name}"/>
                             <TextBlock Text="{Binding MiddleName}"/>
-                            <TextBlock Text="{Binding PhoneNumber, StringFormat={}{0:+# (###) ### ## ##}}"/>
+                            <TextBlock Text="{Binding PhoneNumber, StringFormat={}{0:# (###) ### ## ##}}"/>
                         </StackPanel>
                     </Border>
                 </DataTemplate>

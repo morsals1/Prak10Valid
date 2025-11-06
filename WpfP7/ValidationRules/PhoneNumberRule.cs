@@ -18,11 +18,23 @@ namespace WpfP7.ValidationRules
             {
                 return new ValidationResult(false, "Телефон обязателен для заполнения");
             }
-            string digitsOnly = new string(input.Where(char.IsDigit).ToArray());
-            if (digitsOnly.Length < 10)
+
+            if (!long.TryParse(input, out long PhoneNumber))
             {
-                return new ValidationResult(false, "Номер телефона должен содержать не менее 10 цифр");
+                return new ValidationResult(false, "Телефон должен содержать только цифры");
             }
+
+            string digits = PhoneNumber.ToString(); 
+            if (digits.Length < 11)
+            {
+                return new ValidationResult(false, "Номер телефона должен содержать не менее 11 цифр");
+            }
+
+            if (digits.StartsWith('7'))
+            {
+                return new ValidationResult(false, "Номер телефона должен начинаться с 8");
+            }
+
 
             return ValidationResult.ValidResult;
         }

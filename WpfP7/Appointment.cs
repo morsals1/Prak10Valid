@@ -6,7 +6,7 @@ namespace WpfP7
 {
     public class Appointment : INotifyPropertyChanged
     {
-        private string _date = "";
+        private string _date = "01.01.1990";
         public string Date
         {
             get => _date;
@@ -34,7 +34,7 @@ namespace WpfP7
             }
         }
 
-        private string _fullName = "";
+        private string _fullName = "ФИО";
         public string FullName
         {
             get => _fullName;
@@ -48,7 +48,7 @@ namespace WpfP7
             }
         }
 
-        private string _diagnosis = "";
+        private string _diagnosis = "Диагноз пациента";
         public string Diagnosis
         {
             get => _diagnosis;
@@ -62,7 +62,7 @@ namespace WpfP7
             }
         }
 
-        private string _recommendations = "";
+        private string _recommendations = "Рекомендации пациента";
         public string Recommendations
         {
             get => _recommendations;

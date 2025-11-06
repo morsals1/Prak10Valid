@@ -77,8 +77,8 @@ namespace WpfP7
             }
         }
 
-        private string _phoneNumber = "+79001112233";
-        public string PhoneNumber
+        private long _phoneNumber = 89001112233;
+        public long PhoneNumber
         {
             get => _phoneNumber;
             set
@@ -106,6 +106,8 @@ namespace WpfP7
             }
         }
 
+        public string AdultStatus => Age >= 18 ? "совершеннолетний" : "несовершеннолетний";
+
         public string DaysSinceLastAppointment
         {
             get
@@ -132,7 +134,6 @@ namespace WpfP7
             OnPropertyChanged(nameof(DaysSinceLastAppointment));
         }
 
-        public string AdultStatus => Age >= 18 ? "совершеннолетний" : "несовершеннолетний";
 
         private ObservableCollection<Appointment> _appointmentStories = new ObservableCollection<Appointment>();
         public ObservableCollection<Appointment> AppointmentStories

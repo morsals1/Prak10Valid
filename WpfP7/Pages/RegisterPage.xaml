@@ -24,6 +24,13 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=NameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Фамилия"/>
             <TextBox x:Name="LastNameTextBox">
@@ -35,6 +42,13 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=LastNameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Отчество"/>
             <TextBox x:Name="MiddleNameTextBox">
@@ -46,6 +60,13 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=MiddleNameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Специализация"/>
             <TextBox x:Name="SpecificationTextBox">
@@ -57,6 +78,13 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=SpecificationTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Пароль"/>
             <PasswordBox x:Name="PasswordBox"/>

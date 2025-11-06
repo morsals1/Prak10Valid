@@ -29,15 +29,9 @@ namespace WpfP7.Pages
 
         private void SaveAppointment_Click(object sender, RoutedEventArgs e)
         {
-            if (Validation.GetHasError(DateTextBox) || Validation.GetHasError(DiagnosisTextBox))
+            if (Validation.GetHasError(DateTextBox) || Validation.GetHasError(DiagnosisTextBox) || Validation.GetHasError(RecommendationsTextBox))
             {
                 MessageBox.Show("Исправьте ошибки в форме перед сохранением");
-                return;
-            }
-            if (string.IsNullOrEmpty(NewAppointment.Date) || 
-                string.IsNullOrEmpty(NewAppointment.Diagnosis))
-            {
-                MessageBox.Show("Заполните обязательные поля: Дата и Диагноз");
                 return;
             }
 

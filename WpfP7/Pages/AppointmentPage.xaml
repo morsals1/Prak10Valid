@@ -31,7 +31,7 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="Телефон: "/>
-                    <TextBlock Text="{Binding CurrentPatient.PhoneNumber, StringFormat={}{0:+# (###) ### ## ##}}"/>
+                    <TextBlock Text="{Binding CurrentPatient.PhoneNumber, StringFormat={}{0:# (###) ### ## ##}}"/>
                     <TextBlock Text=", Дата рождения: "/>
                     <TextBlock Text="{Binding CurrentPatient.Birthday}"/>
                 </StackPanel>
@@ -51,6 +51,13 @@
                         </Binding>
                     </TextBox.Text>
                 </TextBox>
+                <ItemsControl ItemsSource="{Binding ElementName=DateTextBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
                 <Label Content="Диагноз"/>
                 <TextBox x:Name="DiagnosisTextBox" Style="{StaticResource BigTextbox}">
@@ -62,9 +69,32 @@
                         </Binding>
                     </TextBox.Text>
                 </TextBox>
+                <ItemsControl ItemsSource="{Binding ElementName=DiagnosisTextBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
                 <Label Content="Рекомендации"/>
-                <TextBox Text="{Binding NewAppointment.Recommendations, Mode=TwoWay}" Style="{StaticResource BigTextbox}"/>
+                <TextBox x:Name="RecommendationsTextBox" Style="{StaticResource BigTextbox}"> 
+                    <TextBox.Text>
+                        <Binding Path="NewAppointment.Recommendations" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:RequiredRule/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl ItemsSource="{Binding ElementName=RecommendationsTextBox, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
 
                 <Button Style="{StaticResource AddButton}" Content="Сохранить прием" Click="SaveAppointment_Click"/>
             </StackPanel>

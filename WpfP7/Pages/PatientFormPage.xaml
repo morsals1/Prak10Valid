@@ -25,6 +25,13 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=NameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Фамилия"/>
             <TextBox x:Name="LastNameTextBox">
@@ -36,6 +43,14 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=LastNameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
 
             <Label Content="Отчество"/>
             <TextBox x:Name="MiddleNameTextBox">
@@ -47,6 +62,14 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=MiddleNameTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
 
             <Label Content="Дата рождения (дд.мм.гггг)"/>
             <TextBox x:Name="BirthdayTextBox">
@@ -58,17 +81,31 @@
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=BirthdayTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <Label Content="Контактный телефон"/>
             <TextBox x:Name="PhoneTextBox">
                 <TextBox.Text>
-                    <Binding Path="CurrentPatient.PhoneNumber" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="CurrentPatient.PhoneNumber" Mode="TwoWay" StringFormat="{}{0:# (###) ### ## ##}" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:PhoneNumberRule/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
             </TextBox>
+            <ItemsControl ItemsSource="{Binding ElementName=PhoneTextBox, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Style="{StaticResource HorizontalStackPanel}">

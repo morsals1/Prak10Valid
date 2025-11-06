@@ -17,6 +17,12 @@ namespace WpfP7.ValidationRules
             {
                 return new ValidationResult(false, "Поле обязательно для заполнения");
             }
+
+            if(input.Length < 3)
+            {
+                return new ValidationResult(false, "Поле должно содержать минимум 3 символа");
+            }
+
             return ValidationResult.ValidResult;
         }
     }
